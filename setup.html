@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup - CFO Helper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>CFO Helper</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="simulator.html" class="nav-link">Simulator</a>
+                <a href="reports.html" class="nav-link">Reports</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+            <div class="nav-actions">
+                <span class="badge">Scenarios: 0 | ₹0</span>
+                <a href="logout.html" class="btn-outline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="setup-header">
+            <h1>Setup Your Financials</h1>
+            <p>Enter your current financial situation to get started with simulations</p>
+        </div>
+        
+        <div class="setup-card">
+            <form id="setupForm">
+                <div class="form-group">
+                    <label for="cash">Cash in Bank (₹)</label>
+                    <input type="text" id="cash" name="cash" placeholder="500,000" required 
+                           oninput="formatCurrency(this)" data-type="currency">
+                    <span class="input-hint">Current cash balance</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="revenue">Monthly Revenue (₹)</label>
+                    <input type="text" id="revenue" name="revenue" placeholder="100,000" required 
+                           oninput="formatCurrency(this)" data-type="currency">
+                    <span class="input-hint">Average monthly revenue</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="expenses">Monthly Expenses (₹)</label>
+                    <input type="text" id="expenses" name="expenses" placeholder="80,000" required 
+                           oninput="formatCurrency(this)" data-type="currency">
+                    <span class="input-hint">Average monthly operating expenses</span>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Save & Continue to Simulator</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2023 CFO Helper. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/utils.js"></script>
+    <script src="assets/app.js"></script>
+    <script>
+        // Check if user is logged in, if not redirect to login
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+        
+        document.getElementById('setupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const cash = parseCurrency(document.getElementById('cash').value);
+            const revenue = parseCurrency(document.getElementById('revenue').value);
+            const expenses = parseCurrency(document.getElementById('expenses').value);
+            
+            if (cash > 0 && revenue > 0 && expenses > 0) {
+                saveFinancialData(cash, revenue, expenses);
+                window.location.href = 'simulator.html';
+            } else {
+                showToast('Please enter valid financial data', 'error');
+            }
+        });
+        
+        // Load existing data if available
+        window.addEventListener('DOMContentLoaded', function() {
+            const financialData = getFinancialData();
+            if (financialData) {
+                document.getElementById('cash').value = formatCurrencyValue(financialData.cash);
+                document.getElementById('revenue').value = formatCurrencyValue(financialData.revenue);
+                document.getElementById('expenses').value = formatCurrencyValue(financialData.expenses);
+            }
+        });
+    </script>
+</body>
+</html>

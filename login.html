@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CFO Helper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>CFO Helper</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="simulator.html" class="nav-link">Simulator</a>
+                <a href="reports.html" class="nav-link">Reports</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+            <div class="nav-actions">
+                <span class="badge">Demo Mode</span>
+                <a href="login.html" class="btn-outline active">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container auth-container">
+        <div class="auth-card">
+            <h2>Login to CFO Helper</h2>
+            <p>Enter your credentials to access your financial scenarios</p>
+            
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn-primary full-width">Login</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Demo: Use any email and non-empty password to login</p>
+                <p>Don't have an account? <a href="#" id="demoLogin">Try demo access</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2023 CFO Helper. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/utils.js"></script>
+    <script src="assets/app.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email && password) {
+                loginUser(email);
+                window.location.href = 'index.html';
+            } else {
+                showToast('Please enter both email and password', 'error');
+            }
+        });
+        
+        document.getElementById('demoLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            loginUser('demo@cfohelper.com');
+            window.location.href = 'index.html';
+        });
+        
+        // If already logged in, redirect to home
+        if (isLoggedIn()) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

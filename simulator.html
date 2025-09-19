@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulator - CFO Helper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>CFO Helper</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="simulator.html" class="nav-link active">Simulator</a>
+                <a href="reports.html" class="nav-link">Reports</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+            <div class="nav-actions">
+                <span id="usageBadge" class="badge">Scenarios: 0 | ₹0</span>
+                <a href="logout.html" class="btn-outline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="simulator-container">
+        <aside class="simulator-sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Scenario Controls</h3>
+                <button class="icon-button" id="limitsButton">⚙️ Set Limits</button>
+            </div>
+            
+            <div class="financial-summary">
+                <h4>Current Financials</h4>
+                <div class="summary-item">
+                    <span>Cash:</span>
+                    <span id="currentCash">₹0</span>
+                </div>
+                <div class="summary-item">
+                    <span>Revenue:</span>
+                    <span id="currentRevenue">₹0</span>
+                </div>
+                <div class="summary-item">
+                    <span>Expenses:</span>
+                    <span id="currentExpenses">₹0</span>
+                </div>
+                <div class="summary-item highlight">
+                    <span>Runway:</span>
+                    <span id="currentRunway">0 months</span>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <label for="hiringSlider">
+                    <span>Hiring: <output id="hiringValue">0</output> new staff</span>
+                </label>
+                <input type="range" id="hiringSlider" min="0" max="10" step="1" value="0">
+                <span class="slider-hint">Cost per hire: ₹50,000/month</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="marketingSlider">
+                    <span>Marketing: <output id="marketingValue">₹0</output></span>
+                </label>
+                <input type="range" id="marketingSlider" min="0" max="50000" step="1000" value="0">
+                <span class="slider-hint">One-time investment</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="priceSlider">
+                    <span>Price Increase: <output id="priceValue">0%</output></span>
+                </label>
+                <input type="range" id="priceSlider" min="0" max="50" step="1" value="0">
+                <span class="slider-hint">Applied to all products</span>
+            </div>
+            
+            <div class="sidebar-actions">
+                <button id="simulateBtn" class="btn-primary full-width">Simulate Scenario</button>
+                <button id="refreshDataBtn" class="btn-outline full-width">Refresh Data</button>
+            </div>
+            
+            <div class="scenario-summary">
+                <h4>Scenario Impact</h4>
+                <div id="scenarioResults">
+                    <p class="placeholder">Adjust sliders and click Simulate to see results</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="simulator-main">
+            <div class="simulator-header">
+                <h1>Financial Scenario Simulator</h1>
+                <p>Test different business decisions and see their impact on your finances</p>
+            </div>
+            
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Monthly Financials</h3>
+                    <canvas id="monthlyChart" width="400" height="250"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>12-Month Projection</h3>
+                    <canvas id="projectionChart" width="400" height="250"></canvas>
+                </div>
+            </div>
+            
+            <div class="data-table-container">
+                <h3>Monthly Projection Details</h3>
+                <table class="data-table" id="projectionTable">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Revenue</th>
+                            <th>Expenses</th>
+                            <th>Profit/Loss</th>
+                            <th>Cash Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Set Limits Modal -->
+    <div class="modal" id="limitsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Configure Slider Limits</h3>
+                <button class="modal-close" id="closeLimitsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="hireMin">Hiring Minimum</label>
+                    <input type="number" id="hireMin" min="0" max="100" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="hireMax">Hiring Maximum</label>
+                    <input type="number" id="hireMax" min="1" max="100" value="10">
+                </div>
+                <div class="form-group">
+                    <label for="hireStep">Hiring Step</label>
+                    <input type="number" id="hireStep" min="1" max="10" value="1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="marketingMin">Marketing Minimum (₹)</label>
+                    <input type="number" id="marketingMin" min="0" max="1000000" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="marketingMax">Marketing Maximum (₹)</label>
+                    <input type="number" id="marketingMax" min="1000" max="1000000" value="50000">
+                </div>
+                <div class="form-group">
+                    <label for="marketingStep">Marketing Step (₹)</label>
+                    <input type="number" id="marketingStep" min="100" max="10000" value="1000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="priceMin">Price Increase Minimum (%)</label>
+                    <input type="number" id="priceMin" min="0" max="100" value="0">
+                </div>
+                <div class="form-group">
+                    <label for="priceMax">Price Increase Maximum (%)</label>
+                    <input type="number" id="priceMax" min="1" max="100" value="50">
+                </div>
+                <div class="form-group">
+                    <label for="priceStep">Price Increase Step (%)</label>
+                    <input type="number" id="priceStep" min="1" max="10" value="1">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="cancelLimits">Cancel</button>
+                <button class="btn-primary" id="saveLimits">Save Limits</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2023 CFO Helper. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/utils.js"></script>
+    <script src="assets/app.js"></script>
+    <script src="assets/charts.js"></script>
+    <script src="assets/simulator.js"></script>
+</body>
+</html>

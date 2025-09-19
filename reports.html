@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - CFO Helper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>CFO Helper</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="simulator.html" class="nav-link">Simulator</a>
+                <a href="reports.html" class="nav-link active">Reports</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+            <div class="nav-actions">
+                <span id="usageBadge" class="badge">Scenarios: 0 | ₹0</span>
+                <a href="logout.html" class="btn-outline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="reports-header">
+            <h1>Saved Scenarios & Reports</h1>
+            <p>Review, export, and manage your financial scenarios</p>
+        </div>
+        
+        <div class="reports-actions">
+            <button id="exportAllBtn" class="btn-primary">Export All</button>
+            <button id="deleteAllBtn" class="btn-outline">Delete All</button>
+            <button id="resetDemoBtn" class="btn-outline">Reset Demo Data</button>
+        </div>
+        
+        <div class="reports-list" id="reportsList">
+            <p class="placeholder">No scenarios saved yet. Run simulations in the Simulator to save scenarios.</p>
+        </div>
+    </main>
+
+    <!-- Report Detail Modal -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Scenario Details</h3>
+                <button class="modal-close" id="closeReportModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="reportDetailContent">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-outline" id="cancelReport">Close</button>
+                <button class="btn-primary" id="exportReport">Export Report</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2023 CFO Helper. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/utils.js"></script>
+    <script src="assets/app.js"></script>
+    <script src="assets/reports.js"></script>
+</body>
+</html>

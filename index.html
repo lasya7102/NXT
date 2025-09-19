@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFO Helper – Finance Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>CFO Helper</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="simulator.html" class="nav-link">Simulator</a>
+                <a href="reports.html" class="nav-link">Reports</a>
+                <a href="about.html" class="nav-link">About</a>
+            </div>
+            <div class="nav-actions">
+                <span class="badge">Demo Mode</span>
+                <a href="login.html" class="btn-outline">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Financial Planning Made Simple</h1>
+                <p>CFO Helper helps startups visualize financial scenarios, forecast runway, and make data-driven decisions with confidence.</p>
+                <div class="hero-actions">
+                    <a href="setup.html" class="btn-primary">Get Started</a>
+                    <a href="simulator.html" class="btn-secondary">Try Demo</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="chart-placeholder">
+                    <canvas id="heroChart" width="400" height="250"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>Powerful Financial Modeling</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Scenario Simulation</h3>
+                    <p>Test hiring plans, marketing spend, and pricing strategies to see their impact on your finances.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Runway Forecasting</h3>
+                    <p>Visualize your cash runway under different scenarios with detailed monthly projections.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Export Reports</h3>
+                    <p>Save and export scenario reports for presentations or investor meetings.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2023 CFO Helper. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="assets/utils.js"></script>
+    <script src="assets/app.js"></script>
+    <script>
+        // Check if user is logged in
+        if (isLoggedIn()) {
+            document.querySelector('.nav-actions').innerHTML = `
+                <span class="badge">Scenarios: 0 | ₹0</span>
+                <a href="logout.html" class="btn-outline">Logout</a>
+            `;
+        }
+        
+        // Create a simple hero chart
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('heroChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Revenue', 'Expenses', 'Profit'],
+                    datasets: [{
+                        label: 'Financial Overview (₹)',
+                        data: [120000, 95000, 25000],
+                        backgroundColor: [
+                            'rgba(46, 125, 50, 0.7)',
+                            'rgba(244, 67, 54, 0.7)',
+                            'rgba(33, 150, 243, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(46, 125, 50, 1)',
+                            'rgba(244, 67, 54, 1)',
+                            'rgba(33, 150, 243, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - CFO Helper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>CFO Helper</h2>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="simulator.html" class="nav-link">Simulator</a>
+                <a href="reports.html" class="nav-link">Reports</a>
+                <a href="about.html" class="nav-link active">About</a>
+            </div>
+            <div class="nav-user">
+                <span class="usage-badge">Scenarios: 0 | Reports: 0 | Billing: ₹0</span>
+                <div class="user-avatar">U</div>
+                <a href="logout.html" class="nav-link">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h1>About CFO Helper</h1>
+                </div>
+                <p>CFO Helper is a financial simulation tool designed to help businesses forecast their financial health based on various operational decisions. Our mission is to make financial planning accessible and intuitive for businesses of all sizes.</p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Our Mission</h2>
+                </div>
+                <p>We believe that every business deserves access to sophisticated financial planning tools without the complexity and high cost of traditional enterprise software. CFO Helper democratizes financial modeling by providing an intuitive, web-based platform that helps businesses:</p>
+                <ul>
+                    <li>Understand their financial runway under different scenarios</li>
+                    <li>Make data-driven decisions about hiring, marketing, and pricing</li>
+                    <li>Visualize the impact of business decisions through interactive charts</li>
+                    <li>Plan for sustainable growth with confidence</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Contact Us</h2>
+                </div>
+                <p>Have questions or feedback? We'd love to hear from you!</p>
+                <div class="contact-info">
+                    <p><strong>Email:</strong> support@cfohelper.com</p>
+                    <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                    <p><strong>Address:</strong> 123 Business Avenue, Financial District, 10001</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/utils.js"></script>
+    <script src="assets/app.js"></script>
+    <script>
+        // Check authentication
+        if (!isLoggedIn()) {
+            window.location.href = 'login.html';
+        }
+        
+        // Update usage badge
+        updateUsageBadge();
+        
+        // Set user avatar initial
+        const userEmail = getCurrentUser();
+        if (userEmail) {
+            document.querySelector('.user-avatar').textContent = userEmail.charAt(0).toUpperCase();
+        }
+    </script>
+</body>
+</html>
